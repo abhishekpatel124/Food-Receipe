@@ -1,0 +1,20 @@
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import HomeView from './components/HomeView'
+import SearchView from './components/Search_view'
+
+const App = () => {
+  return (
+    <Router>
+      <div className="min-h-screen bg-gray-950 font-sans text-gray-100">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomeView />} />
+          <Route path="/search" element={<SearchView />} />
+        </Routes>
+      </div>
+    </Router>
+  )
+}
+
+export default App
