@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Search, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
-const navbar = () => {
+const Navbar = () => {
   const [input,setInput]=useState("");
   const handleSearch=(e)=>{
     e.preventDefault();
@@ -33,4 +33,4 @@ const navbar = () => {
   );
 };
 
-export default navbar;
+export default Navbar;
