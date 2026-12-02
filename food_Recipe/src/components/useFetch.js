@@ -1,5 +1,5 @@
 import React from 'react'
-export const API_URL ="https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata"
+export const API_URL ="https://www.themealdb.com/api/json/v1/1/list.php?c=list"
 const useFetch = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
