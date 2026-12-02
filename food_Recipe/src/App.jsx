@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import Cuissine from './components/Cuissine'
 import HomeView from './components/HomeView'
 import SearchView from './components/Search_view'
 
@@ -8,6 +9,8 @@ const App = () => {
     <Router>
       <div className="min-h-screen bg-gray-950 font-sans text-gray-100">
         <Navbar />
+        <Cuissine />
+
         <Routes>
           <Route path="/" element={<HomeView />} />
           <Route path="/search" element={<SearchView />} />
