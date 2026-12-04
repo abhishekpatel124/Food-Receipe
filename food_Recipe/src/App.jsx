@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Cuissine from './components/Cuissine'
 import HomeView from './components/HomeView'
 import SearchView from './components/Search_view'
+import Recipe_detail_view from './components/Recipe_detail_view'
 
 const App = () => {
   return (
@@ -14,6 +15,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<HomeView />} />
           <Route path="/search" element={<SearchView />} />
+          <Route path="/recipe/:id" element={<Recipe_detail_view />} />
         </Routes>
       </div>
     </Router>

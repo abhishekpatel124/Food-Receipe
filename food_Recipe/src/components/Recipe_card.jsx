@@ -1,13 +1,14 @@
 import React from "react";
-
+import {Link} from "react-router-dom";
 const Recipe_card = ({ meal }) => {
   return (
-    <article className="group mx-auto flex w-full max-w-56 flex-col overflow-hidden rounded-xl bg-blue-950/70 shadow-md transition-colors duration-700 ease-in-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20">
-      <div className="aspect-[4/3] w-full overflow-hidden">
+    <Link to={`/recipe/${meal.idMeal}`} className="group mx-auto flex w-full max-w-72 flex-col overflow-hidden rounded-xl bg-blue-950/70 shadow-md transition-colors duration-700 ease-in-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20">
+    <article className="group mx-auto flex w-full max-w-72 flex-col overflow-hidden rounded-xl bg-blue-950/70 shadow-md transition-colors duration-700 ease-in-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20">
+      <div className="w-full overflow-hidden">
         <img
           src={meal.strMealThumb}
           alt={meal.strMeal}
-          className="block h-full w-full object-cover"
+          className="block h-auto w-full"
         />
       </div>
       <div className="flex h-14 shrink-0 items-center justify-center px-2 py-1 text-center">
@@ -16,6 +17,7 @@ const Recipe_card = ({ meal }) => {
         </h3>
       </div>
     </article>
+    </Link>
   );
 };
 
