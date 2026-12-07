@@ -1,8 +1,8 @@
 import React from "react";
 import SlickSlider from "react-slick";
 import useFetch from "./useFetch";
-import Recipe_card from "./Recipe_card";
 import { Clock, Loader } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Slider = SlickSlider.default ?? SlickSlider;
 
@@ -48,7 +48,10 @@ const Trending_Recipe = ({ title, fetchUrl }) => {
           <Slider {...settings}>
             {meals.map((meal) => (
               <div key={meal.idMeal} className="h-full px-3 py-2">
-                <article className="group mx-auto flex w-full max-w-56 flex-col overflow-hidden rounded-xl bg-blue-950/70 shadow-md transition-colors duration-700 ease-in-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20">
+                <Link
+                  to={`/recipe/${meal.idMeal}`}
+                  className="group mx-auto flex w-full max-w-56 flex-col overflow-hidden rounded-xl bg-blue-950/70 shadow-md transition-colors duration-700 ease-in-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20"
+                >
                   <div className="aspect-[4/3] w-full overflow-hidden">
                     <img
                       src={meal.strMealThumb}
@@ -61,7 +64,7 @@ const Trending_Recipe = ({ title, fetchUrl }) => {
                       {meal.strMeal}
                     </h3>
                   </div>
-                </article>
+                </Link>
               </div>
             ))}
           </Slider>
