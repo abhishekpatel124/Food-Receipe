@@ -1,5 +1,5 @@
-import { useSearchParams } from "react-router-dom";
-import { Loader } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ChevronLeft, Loader } from "lucide-react";
 import Recipe_card from "./Recipe_card";
 import useFetch, { API_URL } from "./useFetch";
 
@@ -39,6 +39,13 @@ const SearchView = () => {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <Link
+        to="/"
+        className="mb-4 flex items-center text-yellow-400 transition duration-300 ease-in-out hover:text-yellow-500"
+      >
+        <ChevronLeft className="mr-1 h-6 w-6" />
+        Back to Dashboard
+      </Link>
       <h1 className="mb-6 text-2xl font-bold text-gray-100">
         Search results for “{query}”
       </h1>

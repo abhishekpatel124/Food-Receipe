@@ -45,7 +45,7 @@ const Recipe_detail_view = () => {
 
   const instruction = meal?.strInstructions
     ?.split(".")
-    .map((step) => step.trim())
+    .map((step) => step.replace(/^>\s*/, "").trim())
     .filter((step) => step.length > 0);
 
   return (
@@ -111,16 +111,13 @@ const Recipe_detail_view = () => {
             <ChefHat className="inline-block w-6 h-6 mr-2 text-yellow-500" />
             Instructions:
           </h2>
-          <ol className="list-disc list-inside text-gray-300 text-lg space-y-2">
+          <ul className="list-disc list-inside text-gray-300 text-lg space-y-2">
             {instruction?.map((step, index) => (
               <li key={index} className="hover:text-yellow-400 transition duration-300 ease-in-out">
-                <span className="text-blue-400 font_extrabold mr-2 flex-shrink-0">
-                  {index + 1}.
-                </span>{" "}
                 {step}
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </main>
     </>
