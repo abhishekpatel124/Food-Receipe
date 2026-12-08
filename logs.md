@@ -3,6 +3,14 @@
 This file records shipped project changes. Add a dated entry whenever project
 behavior, data, or structure changes.
 
+## 2026-12-08 - README and onboarding
+
+- Replaced the repository README's incomplete setup notes with the project
+  overview, features, workflow, runtime requirements, clone-and-run steps,
+  commands, file layout, and troubleshooting guidance.
+- Replaced the nested Vite template README with a link to the repository
+  instructions.
+
 ## 2026-12-08 - Cuisine coverage, search, and footer
 
 - Corrected cuisine API area names: the Indian page requests `India`, and the
