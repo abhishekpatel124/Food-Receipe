@@ -5,15 +5,13 @@ const useFetch = (url) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-
   useEffect(() => {
+    if (!url) return;
+
     const fetchData = async () => {
       setLoading(true);
       setError(null);
       try { 
-        if (!url) {
-          throw new Error('A URL is required');
-        }
         const response = await fetch(url);
         if (!response.ok) {
           throw new Error(`Request failed with status ${response.status}`);
@@ -28,7 +26,11 @@ const useFetch = (url) => {
     };
     fetchData();
   }, [url]);
-  return{data, loading, error};
+  return {
+    data: url ? data : null,
+    loading: url ? loading : false,
+    error: url ? error : null,
+  };
 }
 
 export default useFetch

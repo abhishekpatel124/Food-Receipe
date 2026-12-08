@@ -2,13 +2,30 @@ import { Loader } from "lucide-react";
 import { useParams } from "react-router-dom";
 import Recipe_card from "./Recipe_card";
 import useFetch, { API_URL } from "./useFetch";
+import { localIndianMeals } from "../data/localMeals";
 
 const CuisineView = () => {
   const { area = "" } = useParams();
+  const apiArea =
+    area.toLowerCase() === "indian"
+      ? "India"
+      : area.toLowerCase() === "american"
+        ? "United States"
+        : area;
   const { data, loading, error } = useFetch(
-    `${API_URL}filter.php?a=${encodeURIComponent(area)}`,
+    `${API_URL}filter.php?a=${encodeURIComponent(apiArea)}`,
   );
-  const meals = data?.meals ?? [];
+  const cuisineMeals = data?.meals ?? [];
+  const meals = [
+    ...cuisineMeals,
+    ...(area.toLowerCase() === "indian" ? localIndianMeals : []),
+  ]
+    .filter(
+      (meal, index, allMeals) =>
+        allMeals.findIndex((candidate) => candidate.idMeal === meal.idMeal) ===
+        index,
+    )
+    .slice(0, 30);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

@@ -3,11 +3,14 @@ import { useParams, Link } from "react-router-dom";
 import useFetch, { API_URL } from "./useFetch";
 import { Loader } from "lucide-react";
 import { ChevronLeft, Utensils, ChefHat } from "lucide-react";
+import { getLocalMealById } from "../data/localMeals";
 const Recipe_detail_view = () => {
   const { id } = useParams();
-
-  const { data, loading, error } = useFetch(`${API_URL}lookup.php?i=${id}`);
-  const meal = data?.meals?.[0];
+  const localMeal = getLocalMealById(id);
+  const { data, loading, error } = useFetch(
+    localMeal ? null : `${API_URL}lookup.php?i=${id}`,
+  );
+  const meal = localMeal ?? data?.meals?.[0];
 
   if (loading)
     return (
@@ -65,11 +68,24 @@ const Recipe_detail_view = () => {
                 {meal?.strMeal}
               </h1>
 
-              <img
-                src={meal?.strMealThumb}
-                alt={meal?.strMeal}
-                className="w-[400px] h-[400px] rounded-xl shadow-2xl shadow-black/50 object-cover border-4 border-gray-800 ring-2-blue-500/50 mx-5"
-              />
+              {meal?.strMealThumb ? (
+                <img
+                  src={meal.strMealThumb}
+                  alt={meal.strMeal}
+                  className="mx-5 h-[400px] w-[400px] rounded-xl border-4 border-gray-800 object-cover shadow-2xl shadow-black/50 ring-2-blue-500/50"
+                />
+              ) : (
+                <div
+                  role="img"
+                  aria-label={`${meal?.strMeal} image unavailable`}
+                  className="mx-5 flex h-[400px] w-[400px] max-w-full flex-col items-center justify-center gap-3 rounded-xl border-4 border-gray-800 bg-gradient-to-br from-blue-950 to-gray-900 text-yellow-400 shadow-2xl shadow-black/50"
+                >
+                  <ChefHat className="h-16 w-16" />
+                  <span className="px-4 text-center text-xl font-semibold">
+                    {meal?.strMeal}
+                  </span>
+                </div>
+              )}
             </div>
             <div className="lg:w-1/2 bg-gray-800 shadow-inner shadow-black/30 bordedr-2 border-gray-700 rounded-xl p-6">
               <h2 className="text-2xl font-semibold text-yellow-400 mb-4 flex items-center border-b border-gray-700 pb-2">
