@@ -3,6 +3,12 @@
 This file records shipped project changes. Add a dated entry whenever project
 behavior, data, or structure changes.
 
+## 2026-12-08 - Footer details and FAQs
+
+- Replaced the footer cuisine navigation links with an About ProChef section,
+  recipe-source attribution, and expandable FAQs about search, recipe sources,
+  missing images, and account requirements.
+
 ## 2026-12-08 - README and onboarding
 
 - Replaced the repository README's incomplete setup notes with the project
