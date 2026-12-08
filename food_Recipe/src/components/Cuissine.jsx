@@ -1,5 +1,6 @@
 import React from 'react'
 import { Globe } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const Cuissine = () => {
   const featuredAreas = [
@@ -9,7 +10,7 @@ const Cuissine = () => {
     "Chinese",
     "Indian",
     "Italian",
-    "Maxican",
+    "Mexican",
     "Russian",
     "Thai",
   ];
@@ -23,12 +24,13 @@ const Cuissine = () => {
             Global Cuisines:
           </div>
           {featuredAreas.map((area) => (
-            <button
+            <Link
               key={area}
+              to={`/cuisine/${encodeURIComponent(area)}`}
               className="transform whitespace-nowrap rounded-full border border-gray-700 bg-gray-800 px-3 py-1 text-gray-100 shadow-md shadow-black/20 transition duration-300 hover:scale-105 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-lg hover:shadow-blue-900/50 scrollbar-hide"
             >
               {area}
-            </button>
+            </Link>
           ))}
         </div>
       </div>
